@@ -62,10 +62,13 @@ This exactly matches the analyzer’s displayed frequency.
 - MCU‑controlled and reference‑locked  
 - Purpose: provide the IF offset needed to reconstruct RF_TG
 
+### Band-pass filter (310 MHz)
+- Provide clean ADF4351 output  
+- Ensures a clean IF signal reaches the HMC220
+
 **HFSS modeling results optimized for standard LC values:** 
 
 ![310 MHz BPF](/hardware/3cm-module/images/bpf-310MHz.png)
-
 
 ### HMC220 mixer
 - LO port: 9.81–11.81 GHz  
@@ -73,9 +76,19 @@ This exactly matches the analyzer’s displayed frequency.
 - RF port: 9.5–11.5 GHz  
 - Purpose: perform the upconversion that produces the 3 cm TG output
 
-### Band‑pass filter (8–12 GHz)
+### RF gain stage
+- RF Gain stage to provide ~0 dBn TG output 
+- Maintains linearity across the sweep  
+- Purpose: ensures appropriat elevel for HMC200 mixer
+
+**10-12 GHz RF gain stage:** 
+
+![10-12GHz Gain Block](/hardware/3cm-module/images/10-12GHz-Gain-Block.png)
+
+### Band‑pass filter and output pad (9–12 GHz)
 - Removes LO₂ leakage, IF_TG leakage, and mixer images  
-- Ensures only the 9.5–11.5 GHz band reaches the amplifier
+- Ensures only the 9.5–11.5 GHz band reaches output SMA
+- Pad ensures stable 50 Ω output at the TG output SMA connector
 
 Did not succeed yet in modeling a proper BPF so, for now a simple lowpass filter on 0.8mm FR4. 
 
@@ -83,12 +96,8 @@ Did not succeed yet in modeling a proper BPF so, for now a simple lowpass filter
 
 ![12 GHz LPF stepped impedance](/hardware/3cm-module/images/lpf-12GHz-SI.png)
 
-### RF gain stage + output pad
-- Provides ~0 dBm output  
-- Maintains linearity across the sweep  
-- Ensures stable 50 Ω output at the TG output SMA connector
 
-![10-12GHz Gain Block](/hardware/3cm-module/images/10-12GHz-Gain-Block.png)
+
 
 ## Performance targets
 
