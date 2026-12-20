@@ -88,6 +88,7 @@ Did not succeed yet in modeling a proper BPF so, for now a simple lowpass filter
 - Maintains linearity across the sweep  
 - Ensures stable 50 Ω output at the TG output SMA connector
 
+![10-12GHz Gain Block](/hardware/3cm-module/images/10-12GHz-Gain-Block.png)
 
 ## Performance targets
 
